@@ -672,6 +672,11 @@ jsonsl_feed(jsonsl_t jsn, const jsonsl_char_t *bytes, size_t nbytes)
                 INVOKE_ERROR(TRAILING_COMMA);
             }
 
+            if (jsn->level == 0) {
+                /* Stray closing bracket: do not decrement jsn->level below 0 */
+                INVOKE_ERROR(BRACKET_MISMATCH);
+            }
+
             jsn->can_insert = 0;
             jsn->level--;
             jsn->expecting = ',';
